@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Place Order | Fuel On</title>
+<link rel="stylesheet" href="order.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+#latitude, #longitude {
+    width: 150px;
+    padding: 5px;
+    margin: 5px 0;
+}
+#getLocationBtn {
+    padding: 8px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+#getLocationBtn:hover {
+    background-color: #45a049;
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Fuel On
+        <i class="fa-solid fa-gas-pump logo-icon"></i>
+    </div> 
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="order.html" class="active">Order</a>
+        <a href="my_orders.php">My Orders</a>
+        <a href="login.php">Login</a>
+    </nav>
+</header>
+
+<main class="order-container">
+    <section class="order-form-section">
+        <h2><i class="fa-solid fa-gas-pump"></i> Place Your Fuel Order</h2>
+        <p class="section-subtitle">Fill in your details to get fuel delivered to your doorstep.</p>
+
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="fuelType">Fuel Type</label>
+                <select id="fuelType" required>
+                    <option value="">-- Select Fuel Type --</option>
+                    <option value="petrol">Petrol</option>
+                    <option value="diesel">Diesel</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantity (in Litres)</label>
+                <input type="number" id="quantity" placeholder="Enter litres" min="1" required>
+            </div>
+
+            <h3>Delivery Address</h3>
+            <div class="form-group"><input type="text" id="houseNo" placeholder="House / Building" required></div>
+            <div class="form-group"><input type="text" id="street" placeholder="Street" required></div>
+            <div class="form-group"><input type="text" id="landmark" placeholder="Landmark" required></div>
+            <div class="form-group"><input type="text" id="city" placeholder="City" required></div>
+            <div class="form-group"><input type="text" id="state" placeholder="State" required></div>
+            <div class="form-group"><input type="text" id="pincode" maxlength="6" placeholder="Pincode" required></div>
+            <div class="form-group"><input type="tel" id="mobile" maxlength="10" placeholder="Mobile" required></div>
+
+            <div class="form-group">
+                <button type="button" id="getLocationBtn"><i class="fa-solid fa-location-dot"></i> Use My Current Location</button>
+                <p style="font-size:14px; color:green;">
+                    Latitude: <input type="text" id="latitude" placeholder="Lat">,
+                    Longitude: <input type="text" id="longitude" placeholder="Lng">
+                </p>
+            </div>
+
+            <h3>Delivery Schedule</h3>
+            <div class="form-group">
+                <label for="deliveryDate">Date</label>
+                <input type="date" id="deliveryDate" required>
+            </div>
+            <div class="form-group">
+                <label for="deliveryTime">Time</label>
+                <input type="time" id="deliveryTime" min="08:00" max="20:00" required>
+            </div>
+
+            <h3>Order Summary</h3>
+            <div class="order-summary">
+                <p><strong>Fuel Type:</strong> <span id="summaryFuel">-</span></p>
+                <p><strong>Quantity:</strong> <span id="summaryQty">-</span> Litres</p>
+                <p><strong>Estimated Price:</strong> ₹<span id="summaryPrice">0</span></p>
+            </div>
+
+            <button type="submit" class="order-btn"><i class="fa-solid fa-check"></i> Confirm Order</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2024 Fuel On. All rights reserved.</p>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const fuelType = document.getElementById('fuelType');
+    const qty = document.getElementById('quantity');
+    const summaryFuel = document.getElementById('summaryFuel');
+    const summaryQty = document.getElementById('summaryQty');
+    const summaryPrice = document.getElementById('summaryPrice');
+
+    const latitude = document.getElementById('latitude');
+    const longitude = document.getElementById('longitude');
+    const date = document.getElementById('deliveryDate');
+    const time = document.getElementById('deliveryTime');
+
+    function updateSummary() {
+        const type = fuelType.value;
+        const q = parseFloat(qty.value) || 0;
+        const price = type === 'diesel' ? 90 : 100;
+        const total = q * price;
+
+        summaryFuel.textContent = type || '-';
+        summaryQty.textContent = q || '-';
+        summaryPrice.textContent = total.toFixed(2);
+    }
+
+    [fuelType, qty].forEach(el => el.addEventListener('input', updateSummary));
+
+    // GET CURRENT LOCATION
+    document.getElementById('getLocationBtn').addEventListener('click', () => {
+        navigator.geolocation.getCurrentPosition(pos => {
+            latitude.value = pos.coords.latitude;
+            longitude.value = pos.coords.longitude;
+        });
+    });
+
+    // SUBMIT ORDER
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const params = new URLSearchParams({
+
+            // Fuel & Order
+            fuelType: fuelType.value,
+            quantity: qty.value,
+            price: summaryPrice.textContent,
+
+            // FULL ADDRESS (VERY IMPORTANT)
+            house_no: document.getElementById('houseNo').value,
+            street: document.getElementById('street').value,
+            landmark: document.getElementById('landmark').value,
+            city: document.getElementById('city').value,
+            state: document.getElementById('state').value,
+            pincode: document.getElementById('pincode').value,
+            mobile: document.getElementById('mobile').value,
+
+            // GPS Coordinates
+            latitude: latitude.value,
+            longitude: longitude.value,
+
+            // Delivery schedule
+            delivery_date: date.value,
+            delivery_time: time.value
+        });
+
+        // Go to payment page with all data
+        window.location.href = "payment.php?" + params.toString();
+    });
+});
+</script>

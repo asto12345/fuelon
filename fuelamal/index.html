@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuel On | Fuel Delivered to Your Doorstep</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+/* --- RESET --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* --- GLOBAL --- */
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f9f9f9;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+/* ============================
+   NAVBAR
+============================ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 15px 60px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 900;
+  color: #2c7a36;
+}
+.logo-icon { margin-right: 10px; color: #4caf50; }
+.nav-links a { margin-left: 25px; font-weight: 500; }
+.nav-links a:hover, .nav-links .active { color: #4caf50; }
+
+/* ============================
+   🔥 LOGIN DROPDOWN
+============================ */
+.login-dropdown { position: relative; display: inline-block; }
+.login-btn {
+  margin-left: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #444;
+}
+.login-btn:hover { color: #4caf50; text-shadow: 0 0 6px rgba(76,207,64,0.4); }
+
+.login-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  background: #ffffffee;
+  backdrop-filter: blur(12px);
+  min-width: 200px;
+  border-radius: 12px;
+  padding: 10px 0;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  opacity: 0;
+  transform: translateY(-12px) scale(0.95);
+  animation: showMenu 0.35s forwards ease;
+}
+@keyframes showMenu {
+  from { opacity: 0; transform: translateY(-12px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.login-dropdown:hover .login-menu { display: block; }
+.login-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+}
+.login-menu a:hover {
+  background: #e8ffe8;
+  color: #2c7a36;
+  transform: translateX(8px);
+  border-left: 4px solid #4caf50;
+}
+.login-menu a i { transition: 0.3s; }
+.login-menu a:hover i { transform: scale(1.25) rotate(-12deg); }
+
+/* ============================
+   HERO SECTION
+============================ */
+.hero-section {
+  background: linear-gradient(135deg, #2c7a36, #4caf50);
+  color: white;
+  text-align: center;
+  padding: 120px 20px;
+  position: relative;
+}
+.hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.25); }
+.hero-content { position: relative; z-index: 2; max-width: 700px; margin: auto; }
+.hero-content h1 { font-size: 48px; font-weight: 800; }
+.hero-content p { font-size: 20px; margin: 10px 0 25px; }
+.order-btn {
+  display: inline-block;
+  background: white;
+  color: #2c7a36;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+}
+.order-btn:hover { background:#2c7a36; color:white; transform: scale(1.05); }
+
+/* ============================
+   ⭐ WHY CHOOSE FUEL ON (Animated)
+============================ */
+.middle-content { padding:80px 60px; background:white; text-align:center; }
+.section-title { font-size:32px; margin-bottom:50px; }
+
+.features-grid {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:30px;
+}
+
+.new-feature {
+  background:#fff;
+  width:240px;
+  padding:35px 25px;
+  border-radius:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  position:relative;
+  cursor:pointer;
+  transition:0.3s;
+}
+.new-feature:hover {
+  transform:translateY(-12px);
+  border:2px solid #4caf50;
+  box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+.icon-circle {
+  width:70px;
+  height:70px;
+  background:#e8ffe8;
+  color:#4caf50;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:auto;
+  margin-bottom:15px;
+  font-size:30px;
+  transition:0.3s;
+}
+
+/* Bounce */
+.bounce:hover { animation:bounce 0.6s; }
+@keyframes bounce { 50% { transform: scale(1.3); } }
+
+/* Rotate */
+.rotate:hover { animation:rotate 0.7s linear; }
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+/* Pulse */
+.pulse:hover { animation:pulse 0.7s; }
+@keyframes pulse { 50% { transform: scale(1.25); } }
+
+/* Float */
+.float { animation:float 2s ease-in-out infinite; }
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+/* ============================
+   ⭐ HOW IT WORKS (NEW ANIMATED)
+============================ */
+.how-section {
+  padding: 80px 60px;
+  background: #f8f8f8;
+  text-align: center;
+}
+.how-it-works-steps {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* Animated step cards */
+.step-card {
+  width: 260px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  position: relative;
+  transition: 0.35s ease;
+  overflow: hidden;
+}
+
+/* Floating hover */
+.step-card:hover {
+  transform: translateY(-12px) scale(1.04);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.15);
+  border: 2px solid #4caf50;
+}
+
+/* Step circle */
+.step-number {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #4caf50;
+  color: white;
+  line-height: 55px;
+  font-weight: 900;
+  font-size: 20px;
+  margin: auto;
+  margin-bottom: 12px;
+  transition: 0.3s ease;
+}
+
+/* Glow effect */
+.step-card:hover .step-number {
+  box-shadow: 0 0 20px rgba(76,207,64,0.6);
+}
+
+/* Icon inside steps */
+.step-icon {
+  font-size:42px;
+  color:#4caf50;
+  margin-bottom:12px;
+  transition:0.3s ease;
+}
+
+/* Icon animation */
+.step-card:hover .step-icon {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+/* Slide-up animation */
+.step-card {
+  animation: slideUp 0.7s ease forwards;
+  opacity: 0;
+}
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ============================
+   CONTACT
+============================ */
+.contact-section {
+  padding: 80px 60px;
+  background:white;
+  text-align:center;
+}
+.contact-info {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:40px;
+}
+.contact-item { display:flex; align-items:center; }
+.contact-item i { margin-right:10px; color:#4caf50; }
+
+/* FOOTER */
+footer {
+  background:#2b2b2b;
+  color:white;
+  text-align:center;
+  padding:20px 0;
+  margin-top:auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">
+    <i class="fa-solid fa-gas-pump logo-icon"></i> Fuel On
+  </div>
+
+  <nav class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="order.html">Order</a>
+    <a href="about.php">About</a>
+
+    <!-- LOGIN DROPDOWN -->
+    <div class="login-dropdown">
+      <span class="login-btn">Login ▾</span>
+      <div class="login-menu">
+        <a href="login.php"><i class="fa-solid fa-user"></i> User Login</a>
+        <a href="adminlogin.php"><i class="fa-solid fa-user-shield"></i> Admin Login</a>
+        <a href="driverlogin.php"><i class="fa-solid fa-truck"></i> Driver Login</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Fuel Delivered to Your Doorstep</h1>
+    <p>Skip the fuel station lines. Order fuel online and get it delivered safely and quickly.</p>
+    <a href="order.html" class="order-btn"><i class="fa-solid fa-gas-pump"></i> Order Now</a>
+  </div>
+</section>
+
+
+<!-- WHY CHOOSE -->
+<section class="middle-content">
+  <h2 class="section-title">Why Choose Fuel On?</h2>
+
+  <div class="features-grid">
+
+    <div class="new-feature">
+      <div class="icon-circle bounce"><i class="fas fa-bolt"></i></div>
+      <h3>Super Fast Delivery</h3>
+      <p>Delivered in record time with real-time tracking.</p>
+    </div>
+
+    <div class="new-feature">
+      <div class="icon-circle rotate"><i class="fas fa-shield-alt"></i></div>
+      <h3>Safe & Secure</h3>
+      <p>Handled by trained professionals with safety standards.</p>
+    </div>
+
+    <div class="new-feature">
+      <div class="icon-circle pulse"><i class="fas fa-tags"></i></div>
+      <h3>Best Prices</h3>
+      <p>100% transparent pricing. No hidden fees.</p>
+    </div>
+
+    <div class="new-feature">
+      <div class="icon-circle float"><i class="fas fa-headset"></i></div>
+      <h3>24/7 Support</h3>
+      <p>Always available for customer support.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- HOW IT WORKS (Animated Version) -->
+<section class="how-section">
+  <h2 class="section-title">How It Works</h2>
+
+  <div class="how-it-works-steps">
+
+    <div class="step-card">
+      <div class="step-number">1</div>
+      <i class="fa-solid fa-mobile-screen-button step-icon"></i>
+      <h3>Place Your Order</h3>
+      <p>Select your fuel, quantity, and delivery location.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">2</div>
+      <i class="fa-solid fa-indian-rupee-sign step-icon"></i>
+      <h3>Make Payment</h3>
+      <p>Pay securely via UPI, Debit Card, or Cash on Delivery.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">3</div>
+      <i class="fa-solid fa-truck-fast step-icon"></i>
+      <h3>Fuel Delivered</h3>
+      <p>Our delivery partner reaches your location on time.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact-section">
+  <h2>Contact Us</h2>
+
+  <div class="contact-info">
+    <div class="contact-item">
+      <i class="fas fa-phone-alt"></i> <p>+91 8606943589</p>
+    </div>
+    <div class="contact-item">
+      <i class="fas fa-envelope"></i> <p>support@fuelon.com</p>
+    </div>
+    <div class="contact-item">
+      <i class="fas fa-map-marker-alt"></i> <p>Amal, Punalur, Kollam</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 Fuel On. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
